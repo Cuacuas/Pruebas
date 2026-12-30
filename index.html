@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fiesta de Fin de Año 2026</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Config Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            midnight: {
+              950: '#0b1120',
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            champagne: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Fondo azul medianoche profundo con gradiente elegante */
+    body {
+      background: linear-gradient(160deg, #0f172a 0%, #17153b 48%, #1e1b4b 100%);
+      background-attachment: fixed;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    /* Tarjetas pizarra translúcido con borde dorado champán sutil */
+    .glass-card {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(251, 191, 36, 0.22);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 50%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    .tab-panel {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Contenedor Toast / Mensajes flotantes (reemplaza alert) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2 w-[90%] max-w-sm">
+    <div class="bg-amber-400 text-slate-950 font-semibold text-sm px-4 py-3 rounded-2xl shadow-xl shadow-black/40 flex items-center justify-center gap-2 text-center">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text">Mensaje</span>
+    </div>
+  </div>
+
+  <!-- Encabezado Superior -->
+  <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-amber-400/20 px-4 py-3">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div>
+        <p class="text-[11px] uppercase tracking-widest text-amber-300 font-semibold">Programa Oficial</p>
+        <h1 class="text-lg font-extrabold gold-gradient-text leading-tight">Fin de Año 2026</h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold bg-slate-800/90 border border-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full">
+          🥂 2026 → 2027
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-1 w-full max-w-lg mx-auto px-4 pt-4 pb-28">
+
+    <!-- ==================== PESTAÑA 1: INICIO ==================== -->
+    <section id="tab-inicio" class="tab-panel space-y-4">
+      <!-- Tarjeta de Cuenta Regresiva -->
+      <div class="glass-card rounded-3xl p-5 text-center relative overflow-hidden shadow-xl shadow-black/35">
+        <div class="absolute -top-12 -right-12 w-36 h-36 bg-amber-400/12 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <p class="text-xs font-semibold uppercase tracking-widest text-amber-300 mb-1">Cuenta regresiva al Brindis</p>
+        <p class="text-xs text-slate-300/80 mb-4">1 de Enero de 2027 • 12:00 AM</p>
+
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2">
+          <div class="bg-slate-900/85 border border-slate-700/80 rounded-2xl py-3 px-1">
+            <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Días</div>
+          </div>
+          <div class="bg-slate-900/85 border border-slate-700/80 rounded-2xl py-3 px-1">
+            <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Horas</div>
+          </div>
+          <div class="bg-slate-900/85 border border-slate-700/80 rounded-2xl py-3 px-1">
+            <div id="cd-mins" class="text-2xl sm:text-3xl font-extrabold text-white tabular-nums">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 mt-0.5">Min</div>
+          </div>
+          <div class="bg-slate-900/85 border border-amber-400/50 rounded-2xl py-3 px-1">
+            <div id="cd-secs" class="text-2xl sm:text-3xl font-extrabold text-amber-300 tabular-nums">00</div>
+            <div class="text-[10px] uppercase tracking-wider text-amber-200/80 mt-0.5">Seg</div>
+          </div>
+        </div>
+        <div id="countdown-done" class="hidden py-4">
+          <p class="text-2xl font-extrabold gold-gradient-text">🎉 ¡Feliz Año Nuevo 2027! 🥂</p>
+          <p class="text-sm text-slate-200 mt-1">¡A brindar y disfrutar en familia!</p>
+        </div>
+      </div>
+
+      <!-- Aviso de Bienvenida (Solo Visualización) -->
+      <div class="glass-card rounded-3xl p-4 space-y-2 border-amber-400/35">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">👋</span>
+          <h2 class="text-sm font-extrabold text-amber-300">¡Bienvenidos a nuestra Fiesta de Fin de Año!</h2>
+        </div>
+        <p class="text-xs text-slate-200 leading-relaxed">
+          Les pedimos <strong class="text-white">puntualidad</strong> para arrancar a tiempo y disfrutar juntos de la cena, los juegos y el brindis.
+        </p>
+        <div class="bg-slate-900/80 border border-slate-700 rounded-xl px-3 py-2 text-[11px] text-slate-300 flex items-center gap-2">
+          <span>🔒</span>
+          <span>Esta página es el <strong class="text-amber-200">programa oficial (solo visualización)</strong> para consulta de todos los invitados.</span>
+        </div>
+      </div>
+
+      <!-- Tarjeta de Enlace Oficial de Información -->
+      <div class="rounded-3xl p-4 bg-gradient-to-br from-emerald-500/15 via-slate-800/90 to-indigo-950/90 border border-emerald-400/35 space-y-2 shadow-lg">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-lg shrink-0">📢</div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Enlace oficial de información</p>
+            <h3 class="text-sm font-extrabold text-white">Coordinación general con el hermano</h3>
+          </div>
+        </div>
+        <p class="text-xs text-slate-200 leading-relaxed">
+          Cualquier ajuste de horario, aviso importante o cambio en el programa se informará directamente a través de la coordinación general para mantener a todos al tanto.
+        </p>
+      </div>
+
+      <!-- Accesos Rápidos -->
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="switchTab('itinerario')" class="glass-card rounded-2xl p-3.5 text-left hover:border-amber-400/50 active:scale-[0.98] transition">
+          <span class="text-xl">🕒</span>
+          <p class="text-sm font-bold text-white mt-1">Ver Itinerario</p>
+          <p class="text-[11px] text-slate-400">Horarios y etapas</p>
+        </button>
+        <button onclick="switchTab('comisiones')" class="glass-card rounded-2xl p-3.5 text-left hover:border-amber-400/50 active:scale-[0.98] transition">
+          <span class="text-xl">📋</span>
+          <p class="text-sm font-bold text-white mt-1">Comisiones</p>
+          <p class="text-[11px] text-slate-400">Roles y avisos</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 2: ITINERARIO (SOLO LECTURA) ==================== -->
+    <section id="tab-itinerario" class="tab-panel hidden space-y-4">
+      <div class="px-1">
+        <h2 class="text-base font-bold text-white flex items-center gap-2">
+          <span>🕒</span> Itinerario Oficial
+        </h2>
+        <p class="text-xs text-slate-300/85">Programa general en modo de solo lectura.</p>
+      </div>
+
+      <div id="itinerary-list" class="relative pl-6 space-y-3 before:content-[''] before:absolute before:left-[9px] before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-amber-400 before:via-emerald-400/50 before:to-slate-600">
+        <!-- Renderizado dinámicamente desde JS (solo lectura) -->
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 3: COMISIONES (SOLO LECTURA) ==================== -->
+    <section id="tab-comisiones" class="tab-panel hidden space-y-4">
+      <div class="px-1">
+        <h2 class="text-base font-bold text-white">📋 Comisiones de la Fiesta</h2>
+        <p class="text-xs text-slate-300/85">Distribución informativa de apoyo y logística familiar.</p>
+      </div>
+
+      <!-- Aviso destacado de Higiene y Agua con temporizador visual de 10 min -->
+      <div class="rounded-2xl p-4 bg-gradient-to-br from-amber-500/20 via-slate-800/90 to-indigo-950/90 border border-amber-400/45 space-y-3 shadow-lg">
+        <div class="flex items-start gap-3">
+          <div class="text-2xl leading-none">💧</div>
+          <div class="flex-1">
+            <h3 class="text-sm font-bold text-amber-300">Comisión de Agua y Limpieza</h3>
+            <p class="text-xs text-slate-100 mt-1 leading-relaxed">
+              Revisar <strong class="text-white">cada 10 min</strong> e informar a todos si no hay agua. Responsables: <strong class="text-amber-300">Gio o Gaby</strong>.
+            </p>
+            <div class="mt-2 bg-slate-900/80 border border-amber-400/30 rounded-xl px-3 py-2 text-xs text-amber-200 font-medium">
+              🚻 Higiene principalmente para hombres; mujeres pueden subir.
+            </div>
+          </div>
+        </div>
+
+        <!-- Temporizador visual de 10 minutos (herramienta práctica) -->
+        <div class="bg-slate-900/85 rounded-2xl p-3 border border-slate-700 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Temporizador Agua</p>
+            <p id="water-timer-display" class="text-xl font-extrabold text-amber-300 tabular-nums">10:00</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="water-timer-btn" onclick="toggleWaterTimer()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-extrabold text-xs transition shadow-md shadow-amber-400/20">
+              Iniciar 10m
+            </button>
+            <button onclick="resetWaterTimer()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 text-xs transition border border-slate-600" title="Reiniciar">
+              ↺
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Comisiones (Solo lectura, sin checkboxes ni edición) -->
+      <div id="commissions-list" class="space-y-3">
+        <!-- Se renderiza dinámicamente con JS -->
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 4: JUEGOS ==================== -->
+    <section id="tab-juegos" class="tab-panel hidden space-y-4">
+      <div class="px-1">
+        <h2 class="text-base font-bold text-white">🎲 Juegos y Dinámicas</h2>
+        <p class="text-xs text-slate-300/85">Actividades para convivir y disfrutar en familia.</p>
+      </div>
+
+      <!-- Nota destacada de integración -->
+      <div class="rounded-2xl p-4 bg-gradient-to-r from-emerald-500/20 via-slate-800/90 to-amber-500/15 border border-emerald-400/40 flex items-start gap-3">
+        <span class="text-2xl leading-none">🤝</span>
+        <div>
+          <h3 class="text-sm font-extrabold text-emerald-300">¡Integración Familiar!</h3>
+          <p class="text-xs text-slate-100 mt-0.5 leading-relaxed">
+            Se formarán <strong class="text-white">equipos 1, 2 y 3</strong> para incluir a toda la familia. <strong class="text-amber-300">Nadie queda fuera</strong>: todos participamos y nos divertimos juntos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Juego 1: Juego de Películas (Me caigo de risa) + Generador Aleatorio -->
+      <div class="glass-card rounded-3xl p-5 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 bg-amber-400/15 px-2.5 py-1 rounded-full">Dinámica grupal</span>
+            <h3 class="text-lg font-extrabold text-white mt-2">🎬 Juego de Películas</h3>
+            <p class="text-xs text-emerald-300 font-medium">Me caigo de risa / adivinar películas</p>
+          </div>
+          <span class="text-3xl">😂</span>
+        </div>
+        <p class="text-xs text-slate-200 leading-relaxed">
+          Mímica y pistas rápidas para que tu equipo adivine películas mexicanas e internacionales antes de que se termine el tiempo.
+        </p>
+
+        <!-- Generador Aleatorio de Películas -->
+        <div class="bg-slate-900/85 border border-amber-400/35 rounded-2xl p-4 text-center space-y-3">
+          <p class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">Generador Aleatorio</p>
+          <div id="movie-result" class="min-h-[3.2rem] flex flex-col items-center justify-center gap-1">
+            <span class="text-sm font-bold text-amber-200">Toca el botón para sacar una película</span>
+          </div>
+          <button onclick="generateMovie()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm transition shadow-lg shadow-amber-400/20">
+            🎲 ¡Sacar película al azar!
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista de los demás juegos -->
+      <div class="grid grid-cols-1 gap-3">
+        <!-- El Gallo -->
+        <div class="glass-card rounded-3xl p-4 space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-400/15 px-2.5 py-0.5 rounded-full">Dinámica rápida</span>
+              <h3 class="text-base font-extrabold text-white mt-1.5">🐓 El Gallo</h3>
+            </div>
+            <span class="text-2xl">🏆</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            Gallo <strong class="text-white">grande y alargado</strong> (no pequeño) para dinámica de reflejos y muchas risas en grupo.
+          </p>
+        </div>
+
+        <!-- Juego de los Dados -->
+        <div class="glass-card rounded-3xl p-4 space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-400/15 px-2.5 py-0.5 rounded-full">Post-cena / Pre-medianoche</span>
+              <h3 class="text-base font-extrabold text-white mt-1.5">🎲 Juego de los Dados</h3>
+            </div>
+            <span class="text-2xl">🎯</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            También conocido como el <strong class="text-white">"juego de la vida"</strong>, ideal para jugarse sentado después de cenar mientras se avanza en la canasta.
+          </p>
+        </div>
+
+        <!-- Resorte -->
+        <div class="glass-card rounded-3xl p-4 space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full">Cierre / Post-brindis</span>
+              <h3 class="text-base font-extrabold text-white mt-1.5">🪢 Resorte</h3>
+            </div>
+            <span class="text-2xl">⚡</span>
+          </div>
+          <p class="text-xs text-slate-200 leading-relaxed">
+            Actividad con más energía para prender el ambiente después del brindis y servir como puente hacia el baile.
+          </p>
+        </div>
+      </div>
+
+      <!-- Botón simple para proponer un juego por WhatsApp -->
+      <div class="glass-card rounded-3xl p-4 text-center space-y-3 border-emerald-400/30">
+        <div>
+          <h3 class="text-sm font-bold text-emerald-300">💡 ¿Tienes otro juego en mente?</h3>
+          <p class="text-xs text-slate-300 mt-1">Compártelo directamente con el grupo por WhatsApp.</p>
+        </div>
+        <a href="https://wa.me/?text=%F0%9F%8E%B2%20%2APropuesta%20de%20juego%20-%20Fiesta%20de%20Fin%20de%20A%C3%B1o%202026-2027%2A%0AHola%2C%20propongo%20agregar%20este%20juego%3A%20"
+           target="_blank" rel="noopener noreferrer"
+           class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20">
+          💬 Proponer juego por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== PESTAÑA 5: MÚSICA ==================== -->
+    <section id="tab-musica" class="tab-panel hidden space-y-4">
+      <div class="px-1">
+        <h2 class="text-base font-bold text-white">🎵 Música y Sugerencias</h2>
+        <p class="text-xs text-slate-300/85">Pega el enlace de Spotify o YouTube para enviar tu canción por WhatsApp.</p>
+      </div>
+
+      <!-- Accesos Directos -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-[#1DB954]/15 border border-[#1DB954]/40 text-[#34d399] font-bold text-xs hover:bg-[#1DB954]/25 active:scale-95 transition">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+          Abrir Spotify
+        </a>
+        <a href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer"
+           class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-[#FF0000]/15 border border-[#FF0000]/40 text-[#f87171] font-bold text-xs hover:bg-[#FF0000]/25 active:scale-95 transition">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          Abrir YouTube
+        </a>
+      </div>
+
+      <!-- Formulario de Sugerencia con detección automática de plataforma -->
+      <form onsubmit="sendSongWhatsApp(event)" class="glass-card rounded-3xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-amber-300">Sugerir una canción</h3>
+
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">Enlace de Spotify o YouTube *</label>
+          <input id="song-link" type="url" required oninput="updatePlatformBadge()" placeholder="https://open.spotify.com/... o https://youtu.be/..."
+                 class="w-full bg-slate-900 border border-slate-600 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+          <div id="platform-preview" class="mt-2 hidden">
+            <span id="platform-badge" class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border"></span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">Nombre de la canción / artista (opcional)</label>
+          <input id="song-title" type="text" placeholder="Ej. La Negra Tomasa - Caifanes"
+                 class="w-full bg-slate-900 border border-slate-600 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-medium text-slate-300 mb-1">¿Quién la sugiere? (opcional)</label>
+          <input id="song-user" type="text" placeholder="Tu nombre"
+                 class="w-full bg-slate-900 border border-slate-600 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-slate-950 font-extrabold text-sm transition shadow-lg shadow-emerald-500/20">
+          💬 Enviar sugerencia por WhatsApp
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Navegación Inferior Fija (5 pestañas pensadas para el pulgar) -->
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-lg border-t border-amber-400/25 safe-bottom">
+    <div class="max-w-lg mx-auto grid grid-cols-5 px-1.5 pt-2">
+      <button onclick="switchTab('inicio')" data-tab="inicio" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-amber-300 transition">
+        <span class="text-lg leading-none mb-1">🏠</span>
+        <span class="text-[10px] font-bold">Inicio</span>
+      </button>
+      <button onclick="switchTab('itinerario')" data-tab="itinerario" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-400 hover:text-slate-100 transition">
+        <span class="text-lg leading-none mb-1">🕒</span>
+        <span class="text-[10px] font-semibold">Itinerario</span>
+      </button>
+      <button onclick="switchTab('comisiones')" data-tab="comisiones" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-400 hover:text-slate-100 transition">
+        <span class="text-lg leading-none mb-1">📋</span>
+        <span class="text-[10px] font-semibold">Comisiones</span>
+      </button>
+      <button onclick="switchTab('juegos')" data-tab="juegos" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-400 hover:text-slate-100 transition">
+        <span class="text-lg leading-none mb-1">🎲</span>
+        <span class="text-[10px] font-semibold">Juegos</span>
+      </button>
+      <button onclick="switchTab('musica')" data-tab="musica" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-slate-400 hover:text-slate-100 transition">
+        <span class="text-lg leading-none mb-1">🎵</span>
+        <span class="text-[10px] font-semibold">Música</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Lógica JavaScript (Solo visualización, sin edición ni localStorage) -->
+  <script>
+    // =========================================================================
+    // 1. UTILIDADES: Toast Notification (sin alert ni confirm)
+    // =========================================================================
+    let toastTimeout;
+    function showToast(message, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = message;
+      document.getElementById('toast-icon').textContent = icon;
+
+      toast.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 2. NAVEGACIÓN POR PESTAÑAS
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById(`tab-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('text-slate-400');
+          btn.classList.add('text-amber-300', 'bg-amber-400/15');
+        } else {
+          btn.classList.remove('text-amber-300', 'bg-amber-400/15');
+          btn.classList.add('text-slate-400');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 3. CUENTA REGRESIVA (1 de Enero de 2027 00:00:00)
+    // =========================================================================
+    const targetDate = new Date('2027-01-01T00:00:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown-grid').classList.add('hidden');
+        document.getElementById('countdown-done').classList.remove('hidden');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // =========================================================================
+    // 4. ITINERARIO Y COMISIONES (FIJOS - SOLO LECTURA)
+    // =========================================================================
+    const itineraryData = [
+      {
+        time: '7:00 – 8:00 PM',
+        icon: '👋',
+        title: 'Cita y llegada',
+        desc: 'Recepción de los invitados. Se agradece la puntualidad para iniciar a tiempo.',
+        highlight: false
+      },
+      {
+        time: '8:30 – 10:30 PM',
+        icon: '🍽️',
+        title: 'Cena',
+        desc: 'Margen amplio para cenar y convivir; en los intermedios se irán levantando mesas.',
+        highlight: false
+      },
+      {
+        time: 'Post-cena / Pre-medianoche',
+        icon: '🎲',
+        title: 'Juego de los dados y logística de la canasta',
+        desc: 'Juego de los dados ("juego de la vida", sentado) mientras se avanza con el armado y logística de la canasta.',
+        highlight: false
+      },
+      {
+        time: '12:00 AM',
+        icon: '🥂',
+        title: 'Brindis y abrazos',
+        desc: 'Brindis y abrazos ágiles (15 a 30 min máximo) para no quitar tiempo a los juegos.',
+        highlight: true
+      },
+      {
+        time: 'Cierre (Post-brindis)',
+        icon: '💃',
+        title: 'Rifa de la canasta, Resorte y baile',
+        desc: 'Rifa oficial de la canasta, juegos activos (Resorte) y baile según el ánimo del grupo.',
+        highlight: false
+      }
+    ];
+
+    const commissionsData = [
+      {
+        icon: '🧺',
+        title: 'Comisión Canasta',
+        desc: 'Tía Mana y sus nietas. Organizarse terminando la cena.',
+        note: 'Pendiente confirmar apoyo de Mar.'
+      },
+      {
+        icon: '🔥',
+        title: 'Comisión Comida, Charolas y Mecheros',
+        desc: 'Armar charolas, calentar y colocar mecheros (apoyo Jovi / Valiente).',
+        note: 'Nota de coordinación previa con Dani sobre tiempos y cocina (idea: pierna enchilada).'
+      },
+      {
+        icon: '🧹',
+        title: 'Comisión de Limpieza, Basura y Mesas',
+        desc: 'Recoger platos, sacar basura y meter/levantar mesas sobre la marcha (ej. Uri).',
+        note: ''
+      },
+      {
+        icon: '🎵',
+        title: 'Comisión de Música',
+        desc: 'Ambiente musical y recepción de sugerencias de Spotify o YouTube.',
+        note: ''
+      },
+      {
+        icon: '☕',
+        title: 'Comisión de Autoservicio de Café',
+        desc: 'Estación de café disponible para todos los invitados.',
+        note: ''
+      }
+    ];
+
+    function renderItinerary() {
+      const container = document.getElementById('itinerary-list');
+      container.innerHTML = itineraryData.map(item => `
+        <div class="relative rounded-2xl p-4 ${item.highlight
+          ? 'bg-gradient-to-br from-amber-400/25 via-slate-800/90 to-indigo-950/90 border border-amber-300/60 shadow-lg shadow-amber-400/10'
+          : 'glass-card'}">
+          <span class="absolute ${item.highlight ? '-left-[22px] w-4 h-4 bg-amber-300 ring-4 ring-amber-400/25' : '-left-[21px] w-3.5 h-3.5 bg-amber-400'} top-5 rounded-full border-2 border-slate-900"></span>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold ${item.highlight ? 'text-slate-950 bg-amber-300' : 'text-amber-300 bg-amber-400/15'} px-2.5 py-1 rounded-full">${item.time}</span>
+            <span class="text-lg">${item.icon}</span>
+          </div>
+          <h3 class="text-sm font-bold mt-2 ${item.highlight ? 'text-amber-200 text-base' : 'text-white'}">${item.title}</h3>
+          <p class="text-xs mt-1 leading-relaxed ${item.highlight ? 'text-amber-100/90' : 'text-slate-300'}">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderCommissions() {
+      const container = document.getElementById('commissions-list');
+      container.innerHTML = commissionsData.map(item => `
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <span>${item.icon}</span> ${item.title}
+          </h3>
+          <p class="text-xs text-slate-200 leading-relaxed">${item.desc}</p>
+          ${item.note ? `
+            <div class="text-[11px] text-amber-200 bg-amber-400/10 border border-amber-400/30 rounded-xl px-2.5 py-1.5">
+              📌 ${item.note}
+            </div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. TEMPORIZADOR VISUAL DE 10 MINUTOS (AGUA)
+    // =========================================================================
+    let waterSeconds = 600;
+    let waterInterval = null;
+
+    function updateWaterDisplay() {
+      const m = Math.floor(waterSeconds / 60);
+      const s = waterSeconds % 60;
+      document.getElementById('water-timer-display').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function toggleWaterTimer() {
+      const btn = document.getElementById('water-timer-btn');
+      if (waterInterval) {
+        clearInterval(waterInterval);
+        waterInterval = null;
+        btn.textContent = 'Reanudar';
+      } else {
+        if (waterSeconds <= 0) waterSeconds = 600;
+        btn.textContent = 'Pausar';
+        waterInterval = setInterval(() => {
+          waterSeconds--;
+          updateWaterDisplay();
+          if (waterSeconds <= 0) {
+            clearInterval(waterInterval);
+            waterInterval = null;
+            btn.textContent = 'Iniciar 10m';
+            showToast('¡10 min! Revisar el agua y avisar a Gio o Gaby', '💧');
+            if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          }
+        }, 1000);
+      }
+    }
+
+    function resetWaterTimer() {
+      if (waterInterval) {
+        clearInterval(waterInterval);
+        waterInterval = null;
+      }
+      waterSeconds = 600;
+      updateWaterDisplay();
+      document.getElementById('water-timer-btn').textContent = 'Iniciar 10m';
+    }
+
+    // =========================================================================
+    // 6. GENERADOR ALEATORIO DE PELÍCULAS (MEXICANAS E INTERNACIONALES)
+    // =========================================================================
+    const moviesList = [
+      { title: 'Amores Perros', type: '🇲🇽 Mexicana' },
+      { title: 'No se aceptan devoluciones', type: '🇲🇽 Mexicana' },
+      { title: 'Nosotros los Nobles', type: '🇲🇽 Mexicana' },
+      { title: 'Y tu mamá también', type: '🇲🇽 Mexicana' },
+      { title: 'Roma', type: '🇲🇽 Mexicana' },
+      { title: 'Macario', type: '🇲🇽 Mexicana' },
+      { title: 'El Infierno', type: '🇲🇽 Mexicana' },
+      { title: 'Cómo agua para chocolate', type: '🇲🇽 Mexicana' },
+      { title: 'Titanic', type: '🌍 Internacional' },
+      { title: 'Coco', type: '🌍 Internacional' },
+      { title: 'Shrek', type: '🌍 Internacional' },
+      { title: 'Harry Potter', type: '🌍 Internacional' },
+      { title: 'El Rey León', type: '🌍 Internacional' },
+      { title: 'Toy Story', type: '🌍 Internacional' },
+      { title: 'Jurassic Park', type: '🌍 Internacional' },
+      { title: 'Mi Pobre Angelito', type: '🌍 Internacional' },
+      { title: 'Avengers', type: '🌍 Internacional' },
+      { title: 'Forrest Gump', type: '🌍 Internacional' },
+      { title: 'Volver al Futuro', type: '🌍 Internacional' },
+      { title: 'Matrix', type: '🌍 Internacional' },
+      { title: 'Piratas del Caribe', type: '🌍 Internacional' },
+      { title: 'El Conjuro', type: '🌍 Internacional' },
+      { title: 'Intensamente', type: '🌍 Internacional' },
+      { title: 'Star Wars', type: '🌍 Internacional' }
+    ];
+    let lastMovieTitle = '';
+
+    function generateMovie() {
+      let pick = moviesList[Math.floor(Math.random() * moviesList.length)];
+      if (pick.title === lastMovieTitle) {
+        pick = moviesList[(moviesList.indexOf(pick) + 1) % moviesList.length];
+      }
+      lastMovieTitle = pick.title;
+      document.getElementById('movie-result').innerHTML = `
+        <span class="text-xl font-extrabold gold-gradient-text tracking-wide">${pick.title}</span>
+        <span class="text-[11px] font-semibold text-slate-300 bg-slate-800/90 px-2.5 py-0.5 rounded-full border border-slate-700">${pick.type}</span>
+      `;
+    }
+
+    // =========================================================================
+    // 7. MÚSICA: DETECCIÓN AUTOMÁTICA SPOTIFY / YOUTUBE + WHATSAPP
+    // =========================================================================
+    function detectPlatform(url) {
+      if (!url) return null;
+      const lower = url.toLowerCase();
+      if (lower.includes('spotify')) {
+        return { name: 'Spotify detectado', color: 'text-[#34d399] bg-[#1DB954]/15 border-[#1DB954]/40', icon: '🎧' };
+      }
+      if (lower.includes('youtube') || lower.includes('youtu.be')) {
+        return { name: 'YouTube detectado', color: 'text-[#f87171] bg-[#FF0000]/15 border-[#FF0000]/40', icon: '▶️' };
+      }
+      return { name: 'Enlace externo', color: 'text-amber-300 bg-amber-400/15 border-amber-400/40', icon: '🔗' };
+    }
+
+    function updatePlatformBadge() {
+      const link = document.getElementById('song-link').value.trim();
+      const preview = document.getElementById('platform-preview');
+      const badge = document.getElementById('platform-badge');
+      const platform = detectPlatform(link);
+
+      if (!platform) {
+        preview.classList.add('hidden');
+        return;
+      }
+
+      preview.classList.remove('hidden');
+      badge.className = `inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full border ${platform.color}`;
+      badge.textContent = `${platform.icon} ${platform.name}`;
+    }
+
+    function sendSongWhatsApp(e) {
+      e.preventDefault();
+      const link = document.getElementById('song-link').value.trim();
+      const title = document.getElementById('song-title').value.trim();
+      const user = document.getElementById('song-user').value.trim();
+      if (!link) return;
+
+      const platform = detectPlatform(link);
+      const platformLabel = platform ? platform.icon + ' ' + platform.name.replace(' detectado', '') : 'Enlace';
+
+      let message = `🎵 *Sugerencia de música - Fiesta de Fin de Año 2026-2027*\n`;
+      message += `Plataforma: ${platformLabel}\n`;
+      if (title) message += `Canción: ${title}\n`;
+      if (user) message += `Sugerida por: ${user}\n`;
+      message += `Enlace: ${link}`;
+
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+      showToast('Abriendo WhatsApp con tu sugerencia', '💬');
+    }
+
+    // =========================================================================
+    // 8. INICIALIZACIÓN
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderItinerary();
+      renderCommissions();
+      switchTab('inicio');
+    });
+  </script>
+</body>
+</html>
