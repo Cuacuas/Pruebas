@@ -320,6 +320,42 @@
       font-weight: 600;
     }
 
+    /* DJ Queue Box */
+    .dj-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .dj-item.played {
+      opacity: 0.58;
+      border-color: rgba(34, 197, 94, 0.45);
+    }
+
+    .dj-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ok);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .dj-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: var(--ok);
+    }
+
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -393,7 +429,7 @@
           • <strong>Puntualidad:</strong> La cita es de 7:00 a 8:00 PM para iniciar la cena a tiempo.<br>
           • <strong>Canastas:</strong> Se arman terminando la cena (2 canastas) para que la rifa no se atrase.<br>
           • <strong>Integración:</strong> Los equipos se arman para que toda la familia participe por igual.<br>
-          • <strong>Música:</strong> Puedes sugerir tus rolitas desde la pestaña <em>Música</em>.
+          • <strong>Música:</strong> Conecta a la playlist o sugiere tu rola en <em>Música</em>.
         </p>
         <div class="btn-row">
           <button class="btn btn-gold" onclick="switchTab('itinerario')">Ver itinerario</button>
@@ -500,8 +536,8 @@
 
       <div class="card">
         <h3>🎵 Comisión Música</h3>
-        <p class="muted">Recepción de sugerencias (Spotify/YouTube), control de bocinas y mezclas para el ambiente.</p>
-        <div class="rep-badge">👤 Representante: Giovanny (DJ/ Musica ) / José Ángel (DJ / Audio) / Tío Pepe (Maestro de Ceremonias)</div>
+        <p class="muted">Recepción de sugerencias, enlace a la playlist de Spotify, control de bocinas y mezclas.</p>
+        <div class="rep-badge">👤 Representante: Giovanny (DJ/Música) / José Ángel (DJ/Audio) / Tío Pepe (Maestro de Ceremonias)</div>
       </div>
 
       <div class="card">
@@ -512,8 +548,8 @@
 
       <div class="card">
         <h3>🧹 Basura y Mesas</h3>
-        <p class="muted">Recoger platos entre bloques, sacar basura y acomodar/levantar mesas para los juegos/Mesearear.</p>
-        <div class="rep-badge">👤 Representante: Norma (apoyo) / Jose Angel (apoyo)  </div>
+        <p class="muted">Recoger platos entre bloques, sacar basura y acomodar/levantar mesas para los juegos/Meserear.</p>
+        <div class="rep-badge">👤 Representante: Norma (apoyo) / José Ángel (apoyo)</div>
       </div>
     </section>
 
@@ -572,7 +608,7 @@
         <h2>🎯 Dinámicas de la noche</h2>
         <p class="muted">
           • <strong>Gallo grande:</strong> Debe ser el gallo grande.<br>
-          • <strong>Juego de los dados :</strong> Ideal para jugar sentados después de cenar.<br>
+          • <strong>Juego de los dados:</strong> Ideal para jugar sentados después de cenar.<br>
           • <strong>Resorte:</strong> Después del brindis (12:30 – 1:00 AM) para encender el baile.
         </p>
       </div>
@@ -581,22 +617,47 @@
     <!-- MÚSICA -->
     <section id="tab-musica" class="tab-panel">
       <div class="card">
-        <h2>🎧 Sugerir canción</h2>
-        <p class="muted">Pega un link de Spotify o YouTube (o escribe el nombre) y envíalo directo por WhatsApp.</p>
+        <h2>🟢 Playlist oficial en Spotify</h2>
+        <p class="muted">Si tienes Spotify, entra directo a la playlist colaborativa/en curso de la fiesta.</p>
+        <div class="btn-row">
+          <a class="btn btn-green" href="https://open.spotify.com/playlist/5ckEGGiuyftqU3u32wbCoA?si=1a1934cf7a284e84" target="_blank" rel="noopener">▶ Abrir playlist en Spotify</a>
+        </div>
+      </div>
 
-        <label for="song-name">Nombre de la canción y artista</label>
-        <input id="song-name" type="text" placeholder="Ej. En Barranquilla me quedo - Joe Arroyo" />
+      <div class="card">
+        <h2>🎧 Sugerir rola (sin necesidad de Spotify)</h2>
+        <p class="muted">Escribe la canción, artista y el momento ideal. El envío directo a la playlist requiere sesión de cabina; aquí puedes enviarla por WhatsApp o abrir la búsqueda en Spotify para el DJ.</p>
 
-        <label for="song-link">Enlace de Spotify o YouTube (opcional)</label>
-        <input id="song-link" type="url" placeholder="https://open.spotify.com/... o https://youtu.be/..." oninput="detectPlatform()" />
-        <div id="platform-badge" class="tag" style="display:none;margin-bottom:10px;"></div>
+        <label for="song-name">Nombre de la rola</label>
+        <input id="song-name" type="text" placeholder="Ej. En Barranquilla me quedo" />
 
-        <label for="song-by">¿Quién la sugiere?</label>
+        <label for="song-artist">Artista</label>
+        <input id="song-artist" type="text" placeholder="Ej. Joe Arroyo" />
+
+        <label for="song-moment">Momento en que la quieres</label>
+        <select id="song-moment">
+          <option value="Para bailar">Para bailar</option>
+          <option value="Para escuchar">Para escuchar</option>
+          <option value="Brindis / Previa">Brindis / Previa</option>
+          <option value="Cierre / Encender pista">Cierre / Encender pista</option>
+        </select>
+
+        <label for="song-by">¿Quién la sugiere? (opcional)</label>
         <input id="song-by" type="text" placeholder="Tu nombre" />
 
         <div class="btn-row">
+          <button class="btn btn-gold" onclick="addSongToDJBox()">➕ Agregar a cabina / sugerencias</button>
           <button class="btn btn-green" onclick="sendSongWA()">📲 Enviar por WhatsApp</button>
-          <button class="btn btn-dark" onclick="copySong()">📋 Copiar texto</button>
+          <button class="btn btn-blue" onclick="openSpotifySearch()">🔎 Buscar en Spotify</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🎛️ Cuadrito DJ: Control de rolas</h2>
+        <p class="muted">Marca <strong>Ya se escuchó</strong> conforme salga cada sugerencia en cabina.</p>
+        <div id="dj-queue" style="margin-top:10px;"></div>
+        <div class="btn-row">
+          <button class="btn btn-dark btn-sm" onclick="clearPlayedDJ()">Limpiar ya escuchadas</button>
         </div>
       </div>
     </section>
@@ -708,7 +769,6 @@
     }
 
     function playNewYearBells() {
-      // Motivo corto tipo campanadas festivas (G5, B5, D6, G6)
       playBellStrike(783.99, 0.0, 1.2);
       playBellStrike(987.77, 0.35, 1.2);
       playBellStrike(1174.66, 0.70, 1.3);
@@ -832,36 +892,82 @@
       document.getElementById('movie-output').textContent = movies[Math.floor(Math.random() * movies.length)];
     }
 
-    function detectPlatform() {
-      const val = document.getElementById('song-link').value.toLowerCase();
-      const badge = document.getElementById('platform-badge');
-      if (val.includes('spotify')) {
-        badge.textContent = 'Detectado: Spotify';
-        badge.style.display = 'inline-block';
-      } else if (val.includes('youtu')) {
-        badge.textContent = 'Detectado: YouTube';
-        badge.style.display = 'inline-block';
-      } else {
-        badge.style.display = 'none';
-      }
+    // Música + Cuadrito DJ (solo estado local de cabina)
+    const DJ_KEY = 'fiesta2026_dj_queue_v1';
+    let djQueue = [];
+    try { djQueue = JSON.parse(localStorage.getItem(DJ_KEY) || '[]'); } catch (_) { djQueue = []; }
+
+    function saveDJ() {
+      try { localStorage.setItem(DJ_KEY, JSON.stringify(djQueue)); } catch (_) {}
     }
 
-    function buildSongText() {
-      const name = document.getElementById('song-name').value.trim();
-      const link = document.getElementById('song-link').value.trim();
-      const by = document.getElementById('song-by').value.trim() || 'Invitado';
-      return `🎵 Sugerencia musical para la fiesta:\n• Canción: ${name || '(sin título)'}\n${link ? '• Link: ' + link + '\n' : ''}• Sugiere: ${by}`;
+    function getSongForm() {
+      return {
+        name: document.getElementById('song-name').value.trim(),
+        artist: document.getElementById('song-artist').value.trim(),
+        moment: document.getElementById('song-moment').value,
+        by: document.getElementById('song-by').value.trim() || 'Invitado'
+      };
+    }
+
+    function addSongToDJBox() {
+      const s = getSongForm();
+      if (!s.name && !s.artist) return alert('Escribe al menos el nombre de la rola o el artista.');
+      djQueue.unshift({ id: Date.now(), ...s, played: false });
+      saveDJ();
+      renderDJ();
+      document.getElementById('song-name').value = '';
+      document.getElementById('song-artist').value = '';
+    }
+
+    function togglePlayed(id) {
+      djQueue = djQueue.map(item => item.id === id ? { ...item, played: !item.played } : item);
+      saveDJ();
+      renderDJ();
+    }
+
+    function clearPlayedDJ() {
+      djQueue = djQueue.filter(item => !item.played);
+      saveDJ();
+      renderDJ();
+    }
+
+    function renderDJ() {
+      const box = document.getElementById('dj-queue');
+      if (!djQueue.length) {
+        box.innerHTML = '<p class="muted">Sin sugerencias en cabina todavía.</p>';
+        return;
+      }
+      box.innerHTML = djQueue.map(item => `
+        <div class="dj-item ${item.played ? 'played' : ''}">
+          <div>
+            <strong>${item.name || '(sin título)'}</strong>
+            <div class="muted" style="font-size:0.78rem;">${item.artist || 'Artista libre'} • ${item.moment} • Sugiere: ${item.by}</div>
+          </div>
+          <label class="dj-check">
+            <input type="checkbox" ${item.played ? 'checked' : ''} onchange="togglePlayed(${item.id})" />
+            Ya se escuchó
+          </label>
+        </div>
+      `).join('');
     }
 
     function sendSongWA() {
-      window.open(`https://wa.me/?text=${encodeURIComponent(buildSongText())}`, '_blank');
+      const s = getSongForm();
+      const text = encodeURIComponent(
+        `🎵 Sugerencia para la fiesta:\n• Rola: ${s.name || '(sin título)'}\n• Artista: ${s.artist || '(sin artista)'}\n• Momento: ${s.moment}\n• Sugiere: ${s.by}`
+      );
+      window.open(`https://wa.me/?text=${text}`, '_blank');
     }
 
-    function copySong() {
-      navigator.clipboard.writeText(buildSongText()).then(() => alert('Sugerencia copiada al portapapeles.'));
+    function openSpotifySearch() {
+      const s = getSongForm();
+      const q = encodeURIComponent(`${s.name} ${s.artist}`.trim() || 'fiesta fin de año');
+      window.open(`https://open.spotify.com/search/${q}`, '_blank', 'noopener');
     }
 
     randomTopic();
+    renderDJ();
   </script>
 </body>
 </html>
