@@ -31,7 +31,7 @@
       background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 88px;
+      padding-bottom: 92px;
       line-height: 1.45;
     }
 
@@ -106,6 +106,16 @@
     .muted {
       color: var(--muted);
       font-size: 0.88rem;
+    }
+
+    .notice-pill {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--gold-soft);
+      margin-top: 10px;
     }
 
     .countdown-grid {
@@ -265,6 +275,63 @@
     input:focus, select:focus, textarea:focus { border-color: var(--gold); }
     label { font-size: 0.82rem; color: var(--gold-soft); font-weight: 600; }
 
+    .wall-item {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .wall-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .wall-author { font-weight: 700; color: var(--gold-soft); font-size: 0.92rem; }
+    .wall-time { font-size: 0.72rem; color: var(--muted); }
+    .wall-body { font-size: 0.92rem; color: #f1f5f9; white-space: pre-wrap; }
+
+    .screen-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: radial-gradient(circle at top, #1e1b4b 0%, #090d1a 100%);
+      padding: 28px 24px;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .screen-overlay.active { display: flex; }
+
+    .screen-title { color: var(--gold-soft); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.4px; }
+
+    .screen-msg-card {
+      max-width: 820px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .screen-msg-text {
+      font-size: clamp(1.35rem, 3.5vw, 2.25rem);
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .screen-msg-author { font-size: clamp(1rem, 2vw, 1.35rem); color: var(--gold); font-weight: 700; }
+
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -275,26 +342,26 @@
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--card-border);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px env(safe-area-inset-bottom, 8px);
+      grid-template-columns: repeat(6, 1fr);
+      padding: 6px 2px env(safe-area-inset-bottom, 8px);
     }
 
     .nav-btn {
       background: none;
       border: none;
       color: var(--muted);
-      font-size: 0.68rem;
+      font-size: 0.62rem;
       font-weight: 600;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      padding: 6px 2px;
+      gap: 2px;
+      padding: 6px 1px;
       cursor: pointer;
       touch-action: manipulation;
     }
 
-    .nav-btn span.ico { font-size: 1.2rem; }
+    .nav-btn span.ico { font-size: 1.12rem; }
     .nav-btn.active { color: var(--gold); }
 
     .tag {
@@ -311,7 +378,7 @@
 <body>
   <header>
     <h1>✨ Fiesta de Fin de Año 2026</h1>
-    <p>Programa oficial • Modo solo lectura</p>
+    <p>Programa oficial • Fotos y muro en vivo</p>
   </header>
 
   <main>
@@ -518,7 +585,7 @@
       </div>
     </section>
 
-    <!-- MÚSICA -->
+    <!-- MÚSICA (conserva agregar canción / WhatsApp / copiar, sin botón de playlist) -->
     <section id="tab-musica" class="tab-panel">
       <div class="card">
         <h2>🎧 Sugerir canción</h2>
@@ -540,14 +607,64 @@
         </div>
       </div>
     </section>
+
+    <!-- FOTOS (carpeta de Google Drive + aviso de pantalla/proyector + muro de comentarios) -->
+    <section id="tab-fotos" class="tab-panel">
+      <div class="card">
+        <h2>📸 Fotos y videos de la fiesta</h2>
+        <p class="muted">Sube tus fotos y videos directo a la carpeta compartida de Google Drive.</p>
+        <div class="notice-pill">
+          📽️ <strong>En pantalla / proyector:</strong> Las imágenes y videos que suban se estarán proyectando todo el tiempo en una pantalla o proyector durante la fiesta.
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-gold" href="https://drive.google.com/drive/folders/1ZqH4m1-jbfOJVm0gwbr8MGZ6C2G2hcvF?usp=sharing" target="_blank" rel="noopener">📂 Abrir carpeta de Google Drive</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>💬 Buzón / Comentarios en pantalla</h2>
+        <p class="muted">Deja tu nombre y un mensaje considerado para la familia. Se puede visualizar aparte en modo pantalla/proyector para ir viendo lo que cada quien agrega.</p>
+
+        <label for="wall-from">¿De quién es el mensaje?</label>
+        <input id="wall-from" type="text" placeholder="Ej. Tía Mana, Norma, José Ángel..." />
+
+        <label for="wall-msg">Mensaje considerado para la familia</label>
+        <textarea id="wall-msg" rows="3" placeholder="Ej. Gracias por compartir otro año juntos, ¡feliz 2027!"></textarea>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-gold" onclick="addWallComment()">➕ Agregar al muro</button>
+          <button type="button" class="btn btn-green" onclick="shareWallDraftWA()">📲 Enviar por WhatsApp</button>
+          <button type="button" class="btn btn-blue" onclick="openProjectorMode()">📽️ Ver en pantalla</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🖥️ Comentarios agregados</h2>
+        <div id="wall-list"></div>
+      </div>
+    </section>
   </main>
+
+  <div id="screen-overlay" class="screen-overlay">
+    <div class="screen-title">✨ Comentarios de la familia • Fiesta de Fin de Año 2026</div>
+    <div class="screen-msg-card">
+      <div class="screen-msg-text" id="screen-msg-text">¡Feliz Año Nuevo 2027!</div>
+      <div class="screen-msg-author" id="screen-msg-author">— Familia</div>
+    </div>
+    <div class="btn-row" style="justify-content:center;">
+      <button type="button" class="btn btn-dark" onclick="prevScreenMsg()">⬅ Anterior</button>
+      <button type="button" class="btn btn-gold" onclick="nextScreenMsg()">Siguiente ➡</button>
+      <button type="button" class="btn btn-danger" onclick="closeProjectorMode()">✕ Cerrar pantalla</button>
+    </div>
+  </div>
 
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" data-tab="inicio" onclick="switchTab('inicio')"><span class="ico">🏠</span>Inicio</button>
-    <button type="button" class="nav-btn" data-tab="itinerario" onclick="switchTab('itinerario')"><span class="ico">🗓️</span>Itinerario</button>
-    <button type="button" class="nav-btn" data-tab="comisiones" onclick="switchTab('comisiones')"><span class="ico">🤝</span>Comisiones</button>
+    <button type="button" class="nav-btn" data-tab="itinerario" onclick="switchTab('itinerario')"><span class="ico">🗓️</span>Horario</button>
+    <button type="button" class="nav-btn" data-tab="comisiones" onclick="switchTab('comisiones')"><span class="ico">🤝</span>Comis.</button>
     <button type="button" class="nav-btn" data-tab="juegos" onclick="switchTab('juegos')"><span class="ico">🎲</span>Juegos</button>
     <button type="button" class="nav-btn" data-tab="musica" onclick="switchTab('musica')"><span class="ico">🎵</span>Música</button>
+    <button type="button" class="nav-btn" data-tab="fotos" onclick="switchTab('fotos')"><span class="ico">📸</span>Fotos</button>
   </nav>
 
   <script>
@@ -604,7 +721,6 @@
         `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Fiesta de Fin de Año 2026 (Programa completo)')}&dates=20261231T190000/20270101T010000&details=${encodeURIComponent(summaryDetails)}`;
     }
 
-    // Audio a prueba de fallos
     let audioCtx = null;
     function getAudioCtx() {
       try {
@@ -818,13 +934,93 @@
       }
     }
 
+    const WALL_KEY = 'fiesta2026_wall_v1';
+    let wallMsgs = [];
+    let screenIdx = 0;
+    let screenTimer = null;
+
+    function readWall() {
+      try { return JSON.parse(localStorage.getItem(WALL_KEY) || '[]'); } catch (_) { return []; }
+    }
+    function writeWall(val) {
+      try { localStorage.setItem(WALL_KEY, JSON.stringify(val)); } catch (_) {}
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
+    }
+    function addWallComment() {
+      const from = document.getElementById('wall-from').value.trim() || 'Familia';
+      const body = document.getElementById('wall-msg').value.trim();
+      if (!body) return alert('Escribe un mensaje para la familia.');
+      const now = new Date();
+      const time = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      wallMsgs.unshift({ id: Date.now(), from, body, time });
+      writeWall(wallMsgs);
+      document.getElementById('wall-msg').value = '';
+      renderWall();
+    }
+    function shareWallDraftWA() {
+      const from = document.getElementById('wall-from').value.trim() || 'Familia';
+      const body = document.getElementById('wall-msg').value.trim() || '¡Feliz Año Nuevo 2027!';
+      window.open(`https://wa.me/?text=${encodeURIComponent(`💬 Mensaje para la pantalla (${from}):\n"${body}"`)}`, '_blank');
+    }
+    function renderWall() {
+      const box = document.getElementById('wall-list');
+      if (!wallMsgs.length) {
+        box.innerHTML = '<p class="muted">Aún no hay comentarios. ¡Sé el primero en dejar un mensaje!</p>';
+        return;
+      }
+      box.innerHTML = wallMsgs.map(m => `
+        <div class="wall-item">
+          <div class="wall-item-header">
+            <span class="wall-author">${escapeHtml(m.from)}</span>
+            <span class="wall-time">${escapeHtml(m.time)}</span>
+          </div>
+          <div class="wall-body">${escapeHtml(m.body)}</div>
+        </div>
+      `).join('');
+    }
+    function updateScreenCard() {
+      const txtEl = document.getElementById('screen-msg-text');
+      const authEl = document.getElementById('screen-msg-author');
+      if (!wallMsgs.length) {
+        txtEl.textContent = '¡Feliz Año Nuevo 2027! Sube tus fotos al Drive y deja tu mensaje.';
+        authEl.textContent = '— Fiesta Familiar 2026';
+        return;
+      }
+      const m = wallMsgs[screenIdx % wallMsgs.length];
+      txtEl.textContent = `"${m.body}"`;
+      authEl.textContent = `— ${m.from}`;
+    }
+    function openProjectorMode() {
+      screenIdx = 0;
+      updateScreenCard();
+      document.getElementById('screen-overlay').classList.add('active');
+      if (screenTimer) clearInterval(screenTimer);
+      screenTimer = setInterval(nextScreenMsg, 7000);
+    }
+    function closeProjectorMode() {
+      document.getElementById('screen-overlay').classList.remove('active');
+      if (screenTimer) { clearInterval(screenTimer); screenTimer = null; }
+    }
+    function nextScreenMsg() {
+      if (wallMsgs.length) screenIdx = (screenIdx + 1) % wallMsgs.length;
+      updateScreenCard();
+    }
+    function prevScreenMsg() {
+      if (wallMsgs.length) screenIdx = (screenIdx - 1 + wallMsgs.length) % wallMsgs.length;
+      updateScreenCard();
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      wallMsgs = readWall();
       renderItinerary();
       updateCountdown();
       setInterval(updateCountdown, 1000);
       updateTimerUI(1);
       updateTimerUI(2);
       randomTopic();
+      renderWall();
     });
   </script>
 </body>
